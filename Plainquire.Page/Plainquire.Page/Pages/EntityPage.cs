@@ -76,12 +76,16 @@ public class EntityPage : ICloneable
     /// <summary>
     /// Number of rows to skip when fetching the page.
     /// </summary>
-    public int? Skip => (PageNumber - 1) * PageSize;
+    public int? Skip => PageNumber.HasValue && PageSize.HasValue 
+                     ? Math.Max(0, (PageNumber.Value - 1) * PageSize.Value) 
+                     : (int?)null;
 
     /// <summary>
     /// Number of rows to take when fetching the page.
     /// </summary>
-    public int? Take => PageSize;
+    public int? Take => PageSize.HasValue && Skip.HasValue 
+                     ? (PageSize.Value <= Skip.Value ? Skip.Value + 1 : PageSize.Value) 
+                     : (int?)null;
 
     /// <summary>
     /// Creates a new instance of <see cref="EntityPage"/>.
